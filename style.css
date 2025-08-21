@@ -136,8 +136,6 @@ body.paused .progress-bar {
     font-size: 48px;
     font-weight: 300;
     letter-spacing: 0.05em;
-    display: block;
-    margin-bottom: 20px;
     font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', 'Courier New', monospace;
     min-width: 280px;
     line-height: 1.2;
@@ -154,6 +152,11 @@ body.paused .progress-bar {
     gap: 10px;
     opacity: 0;
     transition: opacity 0.3s ease;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 10px;
 }
 
 .progress-ring:hover .time-controls {
