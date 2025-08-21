@@ -135,9 +135,18 @@ body.paused .progress-bar {
 .time {
     font-size: 48px;
     font-weight: 300;
-    letter-spacing: 2px;
+    letter-spacing: 0.05em;
     display: block;
     margin-bottom: 20px;
+    font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', 'Courier New', monospace;
+    min-width: 280px;
+    line-height: 1.2;
+    min-height: 57.6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    font-variant-numeric: tabular-nums;
 }
 
 .time-controls {

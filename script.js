@@ -341,6 +341,15 @@ class AppManager {
         this.timerContainer.style.display = 'flex';
         this.stopwatchContainer.style.display = 'none';
         
+        // 更新图标
+        const timerIcon = document.getElementById('timerIcon');
+        const stopwatchIcon = document.getElementById('stopwatchIcon');
+        
+        if (timerIcon && stopwatchIcon) {
+            timerIcon.textContent = '✓';
+            stopwatchIcon.textContent = '⏱';
+        }
+        
         // 暂停秒表
         if (this.stopwatch.isRunning) {
             this.stopwatch.pauseStopwatch();
@@ -357,6 +366,15 @@ class AppManager {
         this.timerTab.classList.remove('active');
         this.stopwatchContainer.style.display = 'flex';
         this.timerContainer.style.display = 'none';
+        
+        // 更新图标
+        const timerIcon = document.getElementById('timerIcon');
+        const stopwatchIcon = document.getElementById('stopwatchIcon');
+        
+        if (timerIcon && stopwatchIcon) {
+            timerIcon.textContent = '⏳';
+            stopwatchIcon.textContent = '✓';
+        }
         
         // 暂停计时器
         if (this.timer.isRunning) {
