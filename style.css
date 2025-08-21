@@ -1,0 +1,334 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+    color: white;
+    height: 100vh;
+    overflow: hidden;
+    transition: background 0.3s ease;
+}
+
+/* 暂停状态的土黄色主题 */
+body.paused {
+    background: linear-gradient(135deg, #b7791f 0%, #8b5a00 100%);
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 20px;
+}
+
+/* 顶部导航 */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.nav-item.active {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.checkmark {
+    font-size: 14px;
+}
+
+.icon {
+    font-size: 18px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+.control-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 16px;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* 计时器主体 */
+.timer-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.progress-ring {
+    position: relative;
+    width: 300px;
+    height: 300px;
+}
+
+.progress-svg {
+    transform: rotate(-90deg);
+    width: 100%;
+    height: 100%;
+}
+
+.progress-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 8;
+}
+
+.progress-bar {
+    fill: none;
+    stroke: #60a5fa;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 879.646; /* 2 * π * 140 */
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1s linear, stroke 0.3s ease;
+}
+
+/* 暂停状态的进度条颜色 */
+body.paused .progress-bar {
+    stroke: #f59e0b;
+}
+
+.time-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.time {
+    font-size: 48px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.time-controls {
+    display: flex;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.progress-ring:hover .time-controls {
+    opacity: 1;
+}
+
+.time-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.time-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* 底部控制按钮 */
+.bottom-controls {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.main-btn {
+    width: 80px;
+    height: 80px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.main-btn:active {
+    transform: translateY(-1px);
+}
+
+.btn-icon {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* 播放按钮特殊样式 */
+#playPauseBtn {
+    background: rgba(96, 165, 250, 0.3);
+}
+
+body.paused #playPauseBtn {
+    background: rgba(245, 158, 11, 0.3);
+}
+
+#playPauseBtn:hover {
+    background: rgba(96, 165, 250, 0.5);
+}
+
+body.paused #playPauseBtn:hover {
+    background: rgba(245, 158, 11, 0.5);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .progress-ring {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .time {
+        font-size: 36px;
+    }
+    
+    .main-btn {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .btn-icon {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-item {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+    
+    .progress-ring, .stopwatch-ring {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .time {
+        font-size: 28px;
+    }
+    
+    .main-btn {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .btn-icon {
+        font-size: 18px;
+    }
+}
+
+/* 秒表样式 */
+.stopwatch-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.stopwatch-ring {
+    position: relative;
+    width: 300px;
+    height: 300px;
+}
+
+.stopwatch-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.stopwatch-track {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 8;
+}
+
+.rotating-ball {
+    fill: #60a5fa;
+    transform-origin: 150px 150px;
+    animation: rotate 2s linear infinite;
+    animation-play-state: paused;
+    transition: fill 0.3s ease;
+}
+
+/* 秒表运行时的小球动画 */
+body.stopwatch-running .rotating-ball {
+    animation-play-state: running;
+}
+
+/* 暂停状态的小球颜色 */
+body.paused .rotating-ball {
+    fill: #f59e0b;
+}
+
+/* 旋转动画 */
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 响应式设计更新 */
+@media (max-width: 768px) {
+    .stopwatch-ring {
+        width: 250px;
+        height: 250px;
+    }
+}

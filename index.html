@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>倒计时器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航 -->
+        <div class="nav">
+            <div class="nav-item active" id="timerTab">
+                <span class="checkmark">✓</span>
+                <span>Timer</span>
+            </div>
+            <div class="nav-item" id="stopwatchTab">
+                <span class="icon">⏱</span>
+                <span>Stopwatch</span>
+            </div>
+            <div class="controls">
+                <button class="control-btn" id="soundBtn">🔊</button>
+                <button class="control-btn" id="fullscreenBtn">⛶</button>
+            </div>
+        </div>
+
+        <!-- 计时器主体 -->
+        <div class="timer-container" id="timerContainer">
+            <!-- 圆形进度条 -->
+            <div class="progress-ring">
+                <svg class="progress-svg" width="300" height="300">
+                    <circle class="progress-bg" cx="150" cy="150" r="140"></circle>
+                    <circle class="progress-bar" cx="150" cy="150" r="140"></circle>
+                </svg>
+                
+                <!-- 时间显示 -->
+                <div class="time-display">
+                    <span class="time" id="timeDisplay">5:00</span>
+                    <div class="time-controls" id="timeControls">
+                        <button class="time-btn" id="add30s">+0:30</button>
+                        <button class="time-btn" id="add1m">+1:00</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 秒表主体 -->
+        <div class="stopwatch-container" id="stopwatchContainer" style="display: none;">
+            <!-- 圆形轨道和旋转小球 -->
+            <div class="stopwatch-ring">
+                <svg class="stopwatch-svg" width="300" height="300">
+                    <circle class="stopwatch-track" cx="150" cy="150" r="140"></circle>
+                    <circle class="rotating-ball" cx="290" cy="150" r="8"></circle>
+                </svg>
+                
+                <!-- 时间显示 -->
+                <div class="time-display">
+                    <span class="time" id="stopwatchDisplay">0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部控制按钮 -->
+        <div class="bottom-controls">
+            <button class="main-btn" id="playPauseBtn">
+                <span class="btn-icon" id="playPauseIcon">▶</span>
+            </button>
+            <button class="main-btn" id="resetBtn">
+                <span class="btn-icon">↻</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
